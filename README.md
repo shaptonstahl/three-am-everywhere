@@ -23,8 +23,10 @@ The switch in the app really does turn it off.
 
 ## Installing
 
-Android 8 or later. It is not in the Play Store, so either open the APK on the phone
-and allow that app to install unknown apps, or run `adb install app-release.apk`.
+Android 8 or later. It is not in the Play Store. Get the APK from the
+[latest release](https://github.com/shaptonstahl/three-am-everywhere/releases/latest),
+then either open it on the phone and allow that app to install unknown apps, or run
+`adb install` on it. A newer release installs over an older one and keeps your settings.
 
 If a Samsung phone stops ringing after a few days, open the app's settings, then
 Battery, and choose Unrestricted.
@@ -37,9 +39,24 @@ Needs JDK 17 or later and the Android SDK (platform 36).
 ./gradlew test lint assembleDebug
 ```
 
-For a release build, put `storeFile`, `storePassword`, `keyAlias` and `keyPassword` in
-`keystore.properties`, which git ignores, and run `./gradlew assembleRelease`. Keep the
-key: Android only accepts an update signed with the same one.
+## Releasing
+
+`VERSION` is the single source for the version. On a branch, with your changes committed:
+
+```sh
+scripts/bump-version.sh patch "What changed"   # or minor, major
+```
+
+That updates `VERSION`, this README and `CHANGELOG.md` together and commits them. When it
+reaches `main`, CI builds and signs the APK, tags `v<version>`, and publishes a GitHub
+release with that changelog entry as its notes. CI is the only tagger. It fails a change
+to the app that has no version bump, since that change would never be released.
+
+CI signs with two repository secrets: `KEYSTORE_BASE64`, the keystore file in base64, and
+`KEYSTORE_PASSWORD`. To sign a build yourself, put `storeFile`, `storePassword`, `keyAlias`
+and `keyPassword` in `keystore.properties`, which git ignores, and run
+`./gradlew assembleRelease`. Keep the key: Android only accepts an update signed with the
+same one.
 
 The app asks for no network or location access. The cities are in
 [Cities.kt](app/src/main/java/us/haptonstahl/threeam/Cities.kt), and a test checks that
