@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">3 AM</string>
+    <string name="channel_name">3:00 AM alarm</string>
+    <string name="alarm_time">3:00 AM</string>
+    <string name="every_day">Every day</string>
+    <string name="off">Alarm off</string>
+    <string name="next_ring">Next 3:00 AM: %1$s your time</string>
+    <string name="snooze_until_three">Snooze until 3 AM</string>
+    <string name="until_time">Until %1$s</string>
+    <string name="set_time">Set time…</string>
+    <string name="snooze_until">Snooze until %1$s</string>
+    <string name="snoozed_until">Snoozed until %1$s local time</string>
+    <string name="snoozed_until_three">Snoozed until 3:00 AM</string>
+    <string name="cancel_snooze">Cancel snooze</string>
+    <string name="change_time">Change snooze time</string>
+    <string name="fix_notifications">Notifications are off, so the alarm can’t ring. Fix</string>
+</resources>
